@@ -1,606 +1,1450 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Form Kirim Doa - Haul Akbar Batam 2026</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Kirim Doa - Haul Akbar Batam 2026</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --primary: #0F766E;
+        --primary-light: #14B8A6;
+        --primary-bg: #F0FDF4;
+        --text-main: #1E293B;
+        --text-muted: #64748B;
+        --bg-body: #F8FAFC;
+        --border-color: #E2E8F0;
+        --error-bg: #FEF2F2;
+        --error-text: #B91C1C;
+    }
+
+    * {
+        box-sizing: border-box;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    [hidden] { display: none !important; }
+
+    body {
+        background-color: var(--bg-body);
+        padding: 30px 15px;
+        color: var(--text-main);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .form-card {
+        width: 100%;
+        max-width: 680px;
+        background: #ffffff;
+        border-radius: 24px;
+        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08), 0 10px 20px -5px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* HEADER VIDEO */
+    .header-slider {
+        position: relative;
+        width: 100%;
+        height: 280px;
+        overflow: hidden;
+        background-color: #000;
+    }
+    .header-slider video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 30%;
+    }
+    .header-slider::after {
+        content: '';
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 80px;
+        background: linear-gradient(to top, #ffffff, transparent);
+        z-index: 10;
+        pointer-events: none;
+    }
+
+    /* FORM BODY */
+    .form-body {
+        padding: 0 40px 40px 40px;
+        position: relative;
+        z-index: 20;
+        margin-top: -20px;
+    }
+    .form-header { text-align: center; margin-bottom: 35px; }
+    .form-title {
+        color: var(--primary);
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 1.3;
+        letter-spacing: -0.5px;
+        margin-bottom: 8px;
+    }
+    .form-subtitle { color: var(--text-muted); font-size: 14px; font-weight: 500; }
+
+    .input-group { position: relative; margin-bottom: 24px; }
+    .input-group > label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--text-main);
+    }
+    .required { color: #EF4444; margin-left: 2px; }
+
+    .input-field {
+        width: 100%;
+        padding: 16px 20px;
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--text-main);
+        background-color: #FAFAFA;
+        transition: all 0.3s ease;
+        outline: none;
+        appearance: none;
+    }
+    textarea.input-field { resize: vertical; min-height: 80px; font-family: inherit; }
+    .input-field:focus, .input-field:valid {
+        border-color: var(--primary-light);
+        background-color: #ffffff;
+        box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1);
+    }
+    .input-field::placeholder { color: #94A3B8; font-weight: 400; }
+    select.input-field {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748B'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        background-size: 16px;
+        cursor: pointer;
+    }
+
+    .arwah-item {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 12px;
+        align-items: stretch;
+        animation: slideIn 0.3s ease;
+    }
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .arwah-input-group {
+        display: flex;
+        flex-grow: 1;
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        overflow: hidden;
+        background-color: #FAFAFA;
+        transition: all 0.3s ease;
+    }
+    .arwah-input-group:focus-within {
+        border-color: var(--primary-light);
+        background-color: #ffffff;
+        box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1);
+    }
+    .arwah-input-group select {
+        width: 110px;
+        border: none;
+        background: transparent;
+        padding: 16px;
+        font-weight: 700;
+        color: var(--primary);
+        cursor: pointer;
+        outline: none;
+        border-right: 2px solid var(--border-color);
+    }
+    .arwah-input-group input {
+        flex-grow: 1;
+        border: none;
+        background: transparent;
+        padding: 16px;
+        font-size: 15px;
+        outline: none;
+        min-width: 0;
+    }
+    .btn-remove {
+        background-color: #FEE2E2;
+        color: #EF4444;
+        border: none;
+        width: 52px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 20px;
+        font-weight: bold;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .btn-remove:hover { background-color: #FECACA; }
+    .btn-add {
+        background-color: var(--primary-bg);
+        color: var(--primary);
+        border: 2px dashed #5EEAD4;
+        padding: 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 700;
+        width: 100%;
+        transition: all 0.2s;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+    }
+    .btn-add:hover { background-color: #CCFBF1; border-color: var(--primary-light); }
+
+    .donation-group { display: flex; gap: 12px; }
+    .donation-group select { width: 35%; }
+    .donation-group input { width: 65%; }
+
+    .qris-box {
+        border: 2px dashed var(--border-color);
+        border-radius: 16px;
+        padding: 24px;
+        text-align: center;
+        background: #FAFAFA;
+        transition: all 0.3s;
+    }
+    .qris-box:hover { border-color: var(--primary-light); }
+    .qris-box img {
+        max-width: 220px;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        margin-bottom: 12px;
+    }
+    .qris-box p { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+    .file-upload-wrapper {
+        border: 2px dashed var(--border-color);
+        border-radius: 16px;
+        padding: 30px 20px;
+        text-align: center;
+        background: #FAFAFA;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    .file-upload-wrapper:hover { border-color: var(--primary-light); background: var(--primary-bg); }
+    input[type="file"] { display: none; }
+    .file-label {
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .file-label svg { width: 24px; height: 24px; }
+    .file-name {
+        font-size: 13px;
+        color: var(--text-muted);
+        font-weight: 500;
+        background: #ffffff;
+        padding: 6px 12px;
+        border-radius: 20px;
+        border: 1px solid var(--border-color);
+    }
+
+    .error-msg {
+        color: var(--error-text);
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 8px;
+        display: none;
+        align-items: center;
+        gap: 6px;
+        background: var(--error-bg);
+        padding: 8px 12px;
+        border-radius: 8px;
+    }
+    .has-error .input-field,
+    .has-error .arwah-input-group,
+    .has-error .file-upload-wrapper {
+        border-color: #FCA5A5 !important;
+        background-color: #FEF2F2 !important;
+    }
+    .has-error .error-msg { display: flex; }
+
+    /* TOMBOL SUBMIT UTAMA */
+    .btn-submit {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        color: white;
+        border: none;
+        padding: 18px;
+        width: 100%;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 8px 20px -6px rgba(15, 118, 110, 0.4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+    .btn-submit:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px -6px rgba(15, 118, 110, 0.5);
+    }
+    .btn-submit:active:not(:disabled) { transform: translateY(0); }
+    .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+
+    /* =========================================
+       SECTION PROFIL ACARA (UX TEASER CARD)
+       ========================================= */
+    .profile-cta-section {
+        padding: 24px 40px;
+        background: #F8FAFC;
+        border-top: 1px solid var(--border-color);
+    }
+    .profile-teaser {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 12px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .profile-teaser:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-light);
+        box-shadow: 0 8px 20px -8px rgba(20, 184, 166, 0.3);
+    }
+    .profile-teaser:hover .teaser-arrow {
+        transform: translateX(4px);
+        color: var(--primary);
+    }
+    .teaser-img {
+        width: 72px;
+        height: 72px;
+        border-radius: 12px;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+    .teaser-content {
+        flex-grow: 1;
+    }
+    .teaser-title {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 4px;
+        line-height: 1.4;
+    }
+    .teaser-sub {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+    }
+    .teaser-arrow {
+        color: #CBD5E1;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-right: 8px;
+    }
+    .teaser-arrow svg { width: 20px; height: 20px; }
+
+    /* FOOTER */
+    .form-footer {
+        background-color: #ffffff;
+        border-top: 1px solid var(--border-color);
+        padding: 25px 20px;
+        text-align: center;
+    }
+    .footer-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 12px;
+    }
+    .contact-list {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    .contact-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #ffffff;
+        color: var(--primary);
+        border: 1px solid var(--border-color);
+        padding: 8px 14px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+    .contact-btn:hover {
+        background: var(--primary-bg);
+        border-color: var(--primary-light);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(20, 184, 166, 0.15);
+    }
+    .contact-btn svg { width: 14px; height: 14px; fill: #25D366; }
+    .copyright {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-weight: 500;
+        padding-top: 15px;
+        border-top: 1px dashed var(--border-color);
+    }
+    .copyright strong { color: var(--primary); }
+
+    /* SUKSES & PENUTUP */
+    .success-view { padding: 56px 32px 42px; text-align: center; }
+    .success-view h2 {
+        color: var(--primary);
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1.38;
+        letter-spacing: -0.3px;
+        margin-bottom: 14px;
+    }
+    .success-subtitle {
+        font-size: 15px;
+        line-height: 1.7;
+        color: var(--text-main);
+        font-weight: 500;
+        max-width: 480px;
+        margin: 0 auto 8px;
+    }
+    .success-thanks {
+        font-size: 14px;
+        color: var(--text-muted);
+        font-weight: 500;
+        margin-bottom: 30px;
+    }
+    .success-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 340px;
+        margin: 0 auto;
+    }
+
+    .closing-view { padding: 50px 32px 40px; text-align: center; }
+    .closing-view h2 {
+        color: var(--primary);
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.4px;
+        margin-bottom: 14px;
+    }
+    .closing-prayer {
+        font-size: 14.5px;
+        line-height: 1.8;
+        color: #475569;
+        font-weight: 500;
+        max-width: 460px;
+        margin: 0 auto 24px;
+    }
+    .closing-info-card {
+        background: var(--primary-bg);
+        border: 1px solid #CCFBF1;
+        border-radius: 18px;
+        padding: 20px;
+        margin: 0 auto 26px;
+        max-width: 440px;
+        text-align: left;
+    }
+    .closing-info-card h3 {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--primary);
+        line-height: 1.45;
+        margin-bottom: 12px;
+    }
+    .closing-info-list { list-style: none; display: grid; gap: 8px; }
+    .closing-info-list li {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text-main);
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        line-height: 1.5;
+    }
+    .closing-info-list li::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--primary-light);
+        flex: 0 0 6px;
+        margin-top: 7px;
+    }
+    .closing-cp { margin-bottom: 24px; }
+    .closing-actions { max-width: 340px; margin: 0 auto 22px; }
+    .close-fallback {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--text-muted);
+        font-weight: 500;
+        line-height: 1.6;
+    }
+
+    .btn-page-primary {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        color: #ffffff;
+        border: none;
+        padding: 16px 20px;
+        border-radius: 14px;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px -6px rgba(15, 118, 110, 0.4);
+    }
+    .btn-page-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px -6px rgba(15, 118, 110, 0.5);
+    }
+    .btn-page-secondary {
+        background: #ffffff;
+        color: var(--primary);
+        border: 2px solid var(--border-color);
+        padding: 15px 20px;
+        border-radius: 14px;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+    .btn-page-secondary:hover { background: var(--primary-bg); border-color: var(--primary-light); }
     
-    <!-- Font Modern: Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    /* Tombol Profil di halaman penutup (Outlined style) */
+    .closing-profile-wrap { max-width: 340px; margin: 0 auto; }
+    .btn-outline {
+        background: transparent;
+        color: var(--primary);
+        border: 2px solid var(--primary-light);
+        padding: 14px 20px;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.3s ease;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+    }
+    .btn-outline:hover {
+        background: var(--primary-bg);
+        border-color: var(--primary);
+    }
 
-    <style>
-        /* =========================================
-           1. BASE STYLING & VARIABEL WARNA
-           ========================================= */
-        :root {
-            --primary: #0F766E;
-            --primary-light: #14B8A6;
-            --primary-bg: #F0FDF4;
-            --text-main: #1E293B;
-            --text-muted: #64748B;
-            --bg-body: #F8FAFC;
-            --border-color: #E2E8F0;
-            --error-bg: #FEF2F2;
-            --error-text: #B91C1C;
-        }
+    /* MODAL PROFIL */
+    .profile-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .profile-modal.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .profile-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+    }
+    .profile-panel {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 900px;
+        max-height: 90vh;
+        background: #ffffff;
+        border-radius: 26px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.45);
+        transform: translateY(28px) scale(0.975);
+        transition: transform 0.4s cubic-bezier(0.2, 0.85, 0.25, 1);
+    }
+    .profile-modal.open .profile-panel { transform: translateY(0) scale(1); }
+    .profile-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        z-index: 40;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+        transition: all 0.25s ease;
+    }
+    .profile-close svg { width: 18px; height: 18px; display: block; }
+    .profile-close:hover { background: #ffffff; transform: rotate(90deg) scale(1.06); }
+    .profile-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; }
+    .profile-scroll::-webkit-scrollbar { width: 8px; }
+    .profile-scroll::-webkit-scrollbar-track { background: #F1F5F9; }
+    .profile-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+    .profile-scroll::-webkit-scrollbar-thumb:hover { background: var(--primary-light); }
 
-        * { 
-            box-sizing: border-box; 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            margin: 0;
-            padding: 0;
-        }
+    .pf-hero {
+        position: relative;
+        padding: 48px 36px 34px;
+        color: #ffffff;
+        overflow: hidden;
+        background-image:
+            linear-gradient(135deg, rgba(15, 118, 110, 0.8) 0%, rgba(20, 184, 166, 0.6) 100%),
+            url('./galeri3.jpg');
+        background-size: cover;
+        background-position: center;
+    }
+    .pf-hero::after {
+        content: '';
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        right: -110px;
+        top: -140px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,255,255,0.22), transparent 68%);
+        pointer-events: none;
+    }
+    .pf-hero > * { position: relative; z-index: 2; }
+    .pf-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.32);
+        color: #ffffff;
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        padding: 7px 14px;
+        border-radius: 50px;
+        margin-bottom: 16px;
+        backdrop-filter: blur(6px);
+    }
+    .pf-hero-title {
+        font-size: 28px;
+        font-weight: 800;
+        line-height: 1.22;
+        letter-spacing: -0.7px;
+        margin-bottom: 12px;
+        max-width: 620px;
+    }
+    .pf-hero-theme {
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.94);
+        border-left: 3px solid rgba(255, 255, 255, 0.55);
+        padding-left: 14px;
+        margin-bottom: 26px;
+        max-width: 560px;
+    }
+    .pf-cd-label {
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.82);
+        margin-bottom: 10px;
+    }
+    .pf-countdown {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        max-width: 420px;
+    }
+    .pf-cd {
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        border-radius: 14px;
+        padding: 12px 6px;
+        text-align: center;
+        backdrop-filter: blur(6px);
+    }
+    .pf-cd span {
+        display: block;
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.5px;
+        font-variant-numeric: tabular-nums;
+    }
+    .pf-cd small {
+        display: block;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.85);
+        margin-top: 4px;
+    }
+    .pf-section { padding: 32px 36px; border-bottom: 1px solid var(--border-color); }
+    .pf-section:last-of-type { border-bottom: none; }
+    .pf-kicker {
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: var(--primary-light);
+        margin-bottom: 7px;
+    }
+    .pf-title {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        line-height: 1.3;
+        color: var(--primary);
+        margin-bottom: 18px;
+    }
+    .pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .pf-card {
+        background: var(--bg-body);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 18px;
+        transition: all 0.28s ease;
+    }
+    .pf-card:hover {
+        background: var(--primary-bg);
+        border-color: var(--primary-light);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 22px -10px rgba(20, 184, 166, 0.45);
+    }
+    .pf-card h4 {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 7px;
+        letter-spacing: -0.2px;
+    }
+    .pf-card p {
+        font-size: 13px;
+        line-height: 1.68;
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+    .pf-prose p {
+        font-size: 14px;
+        line-height: 1.85;
+        color: #475569;
+        font-weight: 500;
+        margin-bottom: 14px;
+    }
+    .pf-prose p:last-child { margin-bottom: 0; }
+    .pf-agenda { list-style: none; }
+    .pf-agenda li {
+        display: flex;
+        gap: 18px;
+        padding: 13px 0;
+        border-bottom: 1px dashed var(--border-color);
+        align-items: flex-start;
+    }
+    .pf-agenda li:first-child { padding-top: 0; }
+    .pf-agenda li:last-child { border-bottom: none; padding-bottom: 0; }
+    .pf-time {
+        flex: 0 0 68px;
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--primary);
+        background: var(--primary-bg);
+        border-radius: 8px;
+        text-align: center;
+        padding: 4px 0;
+        font-variant-numeric: tabular-nums;
+    }
+    .pf-agenda .t { font-size: 14px; font-weight: 700; color: var(--text-main); line-height: 1.4; }
+    .pf-agenda .d { font-size: 12.5px; font-weight: 500; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
 
-        body { 
-            background-color: var(--bg-body); 
-            padding: 30px 15px; 
-            color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
+    .pf-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .pf-shot {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+        background: #0F766E;
+    }
+    .pf-shot:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -12px rgba(15,118,110,.5); }
+    .pf-shot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .pf-shot figcaption {
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        padding: 22px 12px 10px;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #ffffff;
+        background: linear-gradient(to top, rgba(15, 23, 42, 0.78), transparent);
+        letter-spacing: 0.2px;
+    }
+
+    .pf-location {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        border-radius: 18px;
+        padding: 24px;
+        color: #ffffff;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 14px 30px -14px rgba(15, 118, 110, 0.7);
+    }
+    .pf-location .loc-kicker {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 6px;
+    }
+    .pf-location h4 { font-size: 19px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 8px; }
+    .pf-location .loc-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pf-location .loc-meta span {
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        border-radius: 50px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+    .pf-btn-light {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #ffffff;
+        color: var(--primary);
+        border: none;
+        padding: 12px 20px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        white-space: nowrap;
+    }
+    .pf-btn-light:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18); }
+    .pf-btn-light svg { width: 16px; height: 16px; }
+
+    .pf-contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .pf-contact {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--bg-body);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 14px 16px;
+        text-decoration: none;
+        transition: all 0.28s ease;
+    }
+    .pf-contact:hover {
+        background: var(--primary-bg);
+        border-color: var(--primary-light);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px -8px rgba(20, 184, 166, 0.5);
+    }
+    .pf-contact .wa-ico {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        border-radius: 50%;
+        background: #DCFCE7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .pf-contact .wa-ico svg { width: 18px; height: 18px; fill: #25D366; }
+    .pf-contact .nm { font-size: 13.5px; font-weight: 800; color: var(--text-main); line-height: 1.3; }
+    .pf-contact .ph { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
+    .pf-emergency {
+        margin-top: 14px;
+        background: #FFFBEB;
+        border: 1px solid #FDE68A;
+        border-radius: 14px;
+        padding: 14px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #92400E;
+        line-height: 1.65;
+    }
+    .pf-emergency strong { color: #78350F; }
+    .pf-footer {
+        background: linear-gradient(135deg, #0B3F3A 0%, var(--primary) 100%);
+        color: #ffffff;
+        padding: 30px 36px;
+        text-align: center;
+    }
+    .pf-footer h5 { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 8px; }
+    .pf-footer p {
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.82);
+        max-width: 440px;
+        margin: 0 auto 16px;
+    }
+    .pf-footer .cr {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.7);
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+        padding-top: 14px;
+    }
+
+    @media (max-width: 768px) {
+        .profile-panel { max-width: 100%; border-radius: 22px; }
+        .pf-hero { padding: 42px 22px 28px; }
+        .pf-hero-title { font-size: 23px; }
+        .pf-section { padding: 26px 22px; }
+        .pf-footer { padding: 26px 22px; }
+        .pf-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+        .pf-grid { grid-template-columns: 1fr; }
+        .pf-contact-grid { grid-template-columns: 1fr; }
+        .pf-location { flex-direction: column; align-items: flex-start; }
+        .pf-btn-light { width: 100%; justify-content: center; }
+        .pf-cd span { font-size: 19px; }
+    }
+    @media (max-width: 480px) {
+        .form-body { padding: 0 20px 30px 20px; }
+        .form-title { font-size: 20px; }
+        .arwah-item { flex-direction: column; gap: 8px; }
+        .btn-remove { width: 100%; height: 40px; }
+        .donation-group { flex-direction: column; }
+        .donation-group select, .donation-group input { width: 100%; }
         
-        .form-card {
-            width: 100%;
-            max-width: 680px;
-            background: #ffffff;
-            border-radius: 24px;
-            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08), 0 10px 20px -5px rgba(0, 0, 0, 0.04);
-            overflow: hidden;
-            position: relative;
-        }
+        .profile-cta-section { padding: 20px; }
+        .teaser-img { width: 60px; height: 60px; }
+        .teaser-title { font-size: 13px; }
 
-        /* =========================================
-           2. HEADER VIDEO (Full Background)
-           ========================================= */
-        .header-slider {
-            position: relative;
-            width: 100%;
-            height: 280px;
-            overflow: hidden;
-            background-color: #000;
+        .success-view, .closing-view { padding-left: 20px; padding-right: 20px; }
+        .profile-modal { padding: 10px; }
+        .profile-panel { max-height: 94vh; border-radius: 20px; }
+        .pf-hero { padding: 40px 18px 26px; }
+        .pf-hero-title { font-size: 20px; }
+        .pf-hero-theme { font-size: 13.5px; }
+        .pf-section { padding: 24px 18px; }
+        .pf-title { font-size: 19px; }
+        .pf-countdown { gap: 7px; }
+        .pf-cd { padding: 9px 3px; border-radius: 11px; }
+        .pf-cd span { font-size: 16px; }
+        .pf-cd small { font-size: 9px; }
+        .pf-agenda li { gap: 12px; }
+        .pf-time { flex: 0 0 60px; font-size: 12.5px; }
+        .pf-footer { padding: 24px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            transition-duration: 0.001ms !important;
         }
-
-        .header-slider video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 30%;
-        }
-
-        /* Efek gradasi putih agar menyatu dengan form di bawahnya */
-        .header-slider::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 0; right: 0;
-            height: 80px;
-            background: linear-gradient(to top, #ffffff, transparent);
-            z-index: 10;
-            pointer-events: none;
-        }
-
-        /* =========================================
-           3. FORM BODY & LAYOUT
-           ========================================= */
-        .form-body {
-            padding: 0 40px 40px 40px;
-            position: relative;
-            z-index: 20;
-            margin-top: -20px;
-        }
-
-        .form-header {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .form-title {
-            color: var(--primary);
-            font-size: 24px;
-            font-weight: 800;
-            line-height: 1.3;
-            letter-spacing: -0.5px;
-            margin-bottom: 8px;
-        }
-        .form-subtitle {
-            color: var(--text-muted);
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        /* =========================================
-           4. FLOATING LABEL INPUTS & TEXTAREA
-           ========================================= */
-        .input-group {
-            position: relative;
-            margin-bottom: 24px;
-        }
-
-        .input-group > label {
-            display: block;
-            font-size: 14px;
-            font-weight: 700;
-            margin-bottom: 10px;
-            color: var(--text-main);
-        }
-        .required { color: #EF4444; margin-left: 2px; }
-
-        .input-field {
-            width: 100%;
-            padding: 16px 20px;
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 500;
-            color: var(--text-main);
-            background-color: #FAFAFA;
-            transition: all 0.3s ease;
-            outline: none;
-            appearance: none;
-        }
-
-        textarea.input-field {
-            resize: vertical;
-            min-height: 80px;
-            font-family: inherit;
-        }
-
-        .input-field:focus, .input-field:valid {
-            border-color: var(--primary-light);
-            background-color: #ffffff;
-            box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1);
-        }
-        
-        .input-field::placeholder { color: #94A3B8; font-weight: 400; }
-
-        select.input-field {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748B'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 16px center;
-            background-size: 16px;
-            cursor: pointer;
-        }
-
-        /* =========================================
-           5. ARWAH LIST SECTION
-           ========================================= */
-        .arwah-item {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 12px;
-            align-items: stretch;
-            animation: slideIn 0.3s ease;
-        }
-
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .arwah-input-group {
-            display: flex;
-            flex-grow: 1;
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            overflow: hidden;
-            background-color: #FAFAFA;
-            transition: all 0.3s ease;
-        }
-        .arwah-input-group:focus-within {
-            border-color: var(--primary-light);
-            background-color: #ffffff;
-            box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1);
-        }
-
-        .arwah-input-group select {
-            width: 110px;
-            border: none;
-            background: transparent;
-            padding: 16px;
-            font-weight: 700;
-            color: var(--primary);
-            cursor: pointer;
-            outline: none;
-            border-right: 2px solid var(--border-color);
-        }
-
-        .arwah-input-group input {
-            flex-grow: 1;
-            border: none;
-            background: transparent;
-            padding: 16px;
-            font-size: 15px;
-            outline: none;
-        }
-
-        .btn-remove {
-            background-color: #FEE2E2;
-            color: #EF4444;
-            border: none;
-            width: 52px;
-            border-radius: 12px;
-            cursor: pointer;
-            font-size: 20px;
-            font-weight: bold;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .btn-remove:hover { background-color: #FECACA; }
-
-        .btn-add {
-            background-color: var(--primary-bg);
-            color: var(--primary);
-            border: 2px dashed #5EEAD4;
-            padding: 14px;
-            border-radius: 12px;
-            cursor: pointer;
-            font-weight: 700;
-            width: 100%;
-            transition: all 0.2s;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-        }
-        .btn-add:hover { background-color: #CCFBF1; border-color: var(--primary-light); }
-
-        /* =========================================
-           6. DONASI & QRIS & UPLOAD
-           ========================================= */
-        .donation-group {
-            display: flex;
-            gap: 12px;
-        }
-        .donation-group select { width: 35%; }
-        .donation-group input { width: 65%; }
-
-        .qris-box {
-            border: 2px dashed var(--border-color);
-            border-radius: 16px;
-            padding: 24px;
-            text-align: center;
-            background: #FAFAFA;
-            transition: all 0.3s;
-        }
-        .qris-box:hover { border-color: var(--primary-light); }
-        .qris-box img {
-            max-width: 220px;
-            width: 100%;
-            height: auto;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            margin-bottom: 12px;
-        }
-        .qris-box p { font-size: 13px; color: var(--text-muted); font-weight: 500; }
-
-        .file-upload-wrapper {
-            border: 2px dashed var(--border-color);
-            border-radius: 16px;
-            padding: 30px 20px;
-            text-align: center;
-            background: #FAFAFA;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-        .file-upload-wrapper:hover { border-color: var(--primary-light); background: var(--primary-bg); }
-        
-        input[type="file"] { display: none; }
-        
-        .file-label {
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 15px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .file-label svg { width: 24px; height: 24px; }
-        
-        .file-name { 
-            font-size: 13px; 
-            color: var(--text-muted); 
-            font-weight: 500;
-            background: #ffffff;
-            padding: 6px 12px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-        }
-
-        /* =========================================
-           7. VALIDATION STYLING
-           ========================================= */
-        .error-msg {
-            color: var(--error-text);
-            font-size: 13px;
-            font-weight: 600;
-            margin-top: 8px;
-            display: none;
-            align-items: center;
-            gap: 6px;
-            background: var(--error-bg);
-            padding: 8px 12px;
-            border-radius: 8px;
-        }
-        .error-msg::before { content: '⚠️'; font-size: 14px; }
-
-        .has-error .input-field,
-        .has-error .arwah-input-group,
-        .has-error .file-upload-wrapper {
-            border-color: #FCA5A5 !important;
-            background-color: #FEF2F2 !important;
-        }
-        .has-error .error-msg { display: flex; }
-
-        /* =========================================
-           8. TOMBOL SUBMIT
-           ========================================= */
-        .btn-submit {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-            color: white; 
-            border: none;
-            padding: 18px; 
-            width: 100%; 
-            border-radius: 14px;
-            font-size: 16px; 
-            font-weight: 800; 
-            cursor: pointer; 
-            transition: all 0.3s ease;
-            margin-top: 10px;
-            box-shadow: 0 8px 20px -6px rgba(15, 118, 110, 0.4);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-        }
-        .btn-submit:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px -6px rgba(15, 118, 110, 0.5);
-        }
-        .btn-submit:active:not(:disabled) { transform: translateY(0); }
-        .btn-submit:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-        }
-
-        /* =========================================
-           9. FOOTER (CONTACT PERSON & COPYRIGHT)
-           ========================================= */
-        .form-footer {
-            background-color: #F8FAFC;
-            border-top: 1px solid var(--border-color);
-            padding: 25px 20px;
-            text-align: center;
-        }
-
-        .footer-title {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 12px;
-        }
-
-        .contact-list {
-            display: flex;
-            flex-direction: row; /* Menyamping */
-            flex-wrap: wrap; /* Agar turun ke bawah jika layar terlalu sempit */
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .contact-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #ffffff;
-            color: var(--primary);
-            border: 1px solid var(--border-color);
-            padding: 8px 14px; /* Diperkecil */
-            border-radius: 50px;
-            text-decoration: none;
-            font-size: 12px; /* Diperkecil */
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-        }
-
-        .contact-btn:hover {
-            background: var(--primary-bg);
-            border-color: var(--primary-light);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(20, 184, 166, 0.15);
-        }
-
-        .contact-btn svg {
-            width: 14px; /* Ikon diperkecil */
-            height: 14px;
-            fill: #25D366;
-        }
-
-        .copyright {
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 500;
-            padding-top: 15px;
-            border-top: 1px dashed var(--border-color);
-        }
-
-        .copyright strong {
-            color: var(--primary);
-        }
-
-        /* Responsive Mobile */
-        @media (max-width: 480px) {
-            .form-body { padding: 0 20px 30px 20px; }
-            .form-title { font-size: 20px; }
-            .arwah-item { flex-direction: column; gap: 8px; }
-            .btn-remove { width: 100%; height: 40px; }
-            .donation-group { flex-direction: column; }
-            .donation-group select, .donation-group input { width: 100%; }
-        }
-    </style>
+    }
+</style>
 </head>
 <body>
 
-    <div class="form-card">
-        
-        <!-- HEADER VIDEO -->
-        <div class="header-slider">
-            <video autoplay muted loop playsinline>
-                <!-- ⚠️ GANTI 'video-masjid.mp4' DENGAN NAMA FILE VIDEO ANDA -->
-                <source src="video-masjid.mp4" type="video/mp4">
-            </video>
-        </div>
+    <div class="form-card" id="appCard">
 
-        <!-- BODY FORM -->
-        <div class="form-body">
-            <div class="form-header">
-                <h2 class="form-title">FORM KIRIM DOA ARWAH<br>HAUL AKBAR BATAM 2026</h2>
-                <p class="form-subtitle">Semoga amal ibadahnya diterima dan dilimpahkan keberkahan.</p>
+        <!-- TAMPILAN 1: FORM DOA -->
+        <div id="viewForm" class="view">
+
+            <div class="header-slider">
+                <video autoplay muted loop playsinline>
+                    <source src="video-masjid.mp4" type="video/mp4">
+                </video>
             </div>
 
-            <form id="doaForm" onsubmit="return validateForm(event)" novalidate>
-                
-                <!-- 1. Nama Pengirim -->
-                <div class="input-group" id="group-pengirim">
-                    <label for="namaPengirim">Nama Pengirim Doa <span class="required">*</span></label>
-                    <input type="text" id="namaPengirim" name="namaPengirim" class="input-field" placeholder="Masukkan nama lengkap Anda" oninput="clearError('group-pengirim')">
-                    <div class="error-msg">Nama pengirim wajib diisi.</div>
+            <div class="form-body">
+                <div class="form-header">
+                    <h2 class="form-title">FORM KIRIM DOA ARWAH<br>HAUL AKBAR BATAM 2026</h2>
+                    <p class="form-subtitle">Semoga amal ibadahnya diterima dan dilimpahkan keberkahan.</p>
                 </div>
 
-                <!-- 2. Alamat Asal -->
-                <div class="input-group" id="group-alamat">
-                    <label for="alamatAsal">Alamat Asal <span class="required">*</span></label>
-                    <textarea id="alamatAsal" name="alamatAsal" class="input-field" placeholder="Contoh: Perumahan Taman Raya Blok C No. 12, Batam Center" oninput="clearError('group-alamat')"></textarea>
-                    <div class="error-msg">Alamat asal wajib diisi.</div>
-                </div>
+                <form id="doaForm" onsubmit="return validateForm(event)" novalidate>
 
-                <!-- 3. Nomor WhatsApp -->
-                <div class="input-group" id="group-whatsapp">
-                    <label for="nomorWhatsapp">Nomor WhatsApp <span class="required">*</span></label>
-                    <input type="tel" id="nomorWhatsapp" name="nomorWhatsapp" class="input-field" placeholder="Contoh: 08123456789 atau 628123456789" oninput="clearError('group-whatsapp')" onblur="formatWhatsApp(this)">
-                    <div class="error-msg" id="error-whatsapp">Nomor WhatsApp wajib diisi dengan angka (min. 9 digit).</div>
-                </div>
+                    <div class="input-group" id="group-pengirim">
+                        <label for="namaPengirim">Nama Pengirim Doa <span class="required">*</span></label>
+                        <input type="text" id="namaPengirim" name="namaPengirim" class="input-field" placeholder="Masukkan nama lengkap Anda" oninput="clearError('group-pengirim')">
+                        <div class="error-msg">Nama pengirim wajib diisi.</div>
+                    </div>
 
-                <!-- 4. Nama Arwah -->
-                <div class="input-group" id="group-arwah">
-                    <label>Nama Arwah yang Dikirim Doa <span class="required">*</span></label>
-                    <div class="arwah-list" id="arwahList">
-                        <div class="arwah-item">
-                            <div class="arwah-input-group">
-                                <select class="opsi-gelar" name="gelarArwah" onchange="clearError('group-arwah')">
-                                    <option value="" disabled selected>Pilih</option>
-                                    <option value="Alm.">Alm.</option>
-                                    <option value="Almh.">Almh.</option>
-                                </select>
-                                <input type="text" placeholder="Nama arwah (contoh: Bapak Ahmad)" class="arwah-input" name="namaArwah" oninput="clearError('group-arwah')">
+                    <div class="input-group" id="group-alamat">
+                        <label for="alamatAsal">Alamat Asal <span class="required">*</span></label>
+                        <textarea id="alamatAsal" name="alamatAsal" class="input-field" placeholder="Contoh: Perumahan Taman Raya Blok C No. 12, Batam Center" oninput="clearError('group-alamat')"></textarea>
+                        <div class="error-msg">Alamat asal wajib diisi.</div>
+                    </div>
+
+                    <div class="input-group" id="group-whatsapp">
+                        <label for="nomorWhatsapp">Nomor WhatsApp <span class="required">*</span></label>
+                        <input type="tel" id="nomorWhatsapp" name="nomorWhatsapp" class="input-field" placeholder="Contoh: 08123456789 atau 628123456789" oninput="clearError('group-whatsapp')" onblur="formatWhatsApp(this)">
+                        <div class="error-msg" id="error-whatsapp">Nomor WhatsApp wajib diisi dengan angka yang valid (min. 9 digit).</div>
+                    </div>
+
+                    <div class="input-group" id="group-arwah">
+                        <label>Nama Arwah yang Dikirim Doa <span class="required">*</span></label>
+                        <div class="arwah-list" id="arwahList">
+                            <div class="arwah-item">
+                                <div class="arwah-input-group">
+                                    <select class="opsi-gelar" name="gelarArwah" onchange="clearError('group-arwah')">
+                                        <option value="" disabled selected>Pilih</option>
+                                        <option value="Alm.">Alm.</option>
+                                        <option value="Almh.">Almh.</option>
+                                    </select>
+                                    <input type="text" placeholder="Nama arwah (contoh: Bapak Ahmad)" class="arwah-input" name="namaArwah" oninput="clearError('group-arwah')">
+                                </div>
                             </div>
                         </div>
+                        <button type="button" class="btn-add" onclick="addArwah()">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+                            Tambah Nama Arwah
+                        </button>
+                        <div class="error-msg">Minimal satu nama arwah beserta gelar (Alm/Almh) harus diisi.</div>
                     </div>
-                    <button type="button" class="btn-add" onclick="addArwah()">
-                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
-                        Tambah Nama Arwah
+
+                    <div class="input-group" id="group-donasi">
+                        <label>Jumlah Donasi <span class="required">*</span></label>
+                        <div class="donation-group">
+                            <select id="mataUang" name="mataUang" class="input-field" onchange="updatePlaceholder()">
+                                <option value="IDR">IDR (Rp)</option>
+                                <option value="MYR">MYR (RM)</option>
+                                <option value="SGD">SGD ($)</option>
+                            </select>
+                            <input type="number" id="jumlahDonasi" name="jumlahDonasi" class="input-field" placeholder="Contoh: 50000" min="1" oninput="clearError('group-donasi')">
+                        </div>
+                        <div class="error-msg">Jumlah donasi wajib diisi dengan angka positif.</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Scan QRIS untuk Pembayaran</label>
+                        <div class="qris-box">
+                            <img src="https://www.haulbatam.id/qris.jpg" alt="QRIS Code" onerror="this.src='https://via.placeholder.com/200x200?text=QRIS+Code+Disini'">
+                            <p>Silakan scan kode QR di atas menggunakan aplikasi bank/e-wallet Anda.</p>
+                        </div>
+                    </div>
+
+                    <div class="input-group" id="group-bukti">
+                        <label>Upload Bukti Pembayaran <span class="required">*</span></label>
+                        <div class="file-upload-wrapper" onclick="document.getElementById('buktiBayar').click()">
+                            <label class="file-label">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                                Pilih Gambar Bukti Bayar
+                            </label>
+                            <input type="file" id="buktiBayar" accept="image/*" onchange="previewFile(this); clearError('group-bukti')">
+                            <span class="file-name" id="fileName" style="color: var(--text-muted); font-weight: 500;">Belum ada file yang dipilih</span>
+                        </div>
+                        <div class="error-msg">Bukti pembayaran wajib diunggah.</div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        KIRIM FORM DOA
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </button>
-                    <div class="error-msg">Minimal satu nama arwah beserta gelar (Alm/Almh) harus diisi.</div>
-                </div>
-
-                <!-- 5. Donasi -->
-                <div class="input-group" id="group-donasi">
-                    <label>Jumlah Donasi <span class="required">*</span></label>
-                    <div class="donation-group">
-                        <select id="mataUang" name="mataUang" class="input-field" onchange="updatePlaceholder()">
-                            <option value="IDR">IDR (Rp)</option>
-                            <option value="MYR">MYR (RM)</option>
-                            <option value="SGD">SGD ($)</option>
-                        </select>
-                        <input type="number" id="jumlahDonasi" name="jumlahDonasi" class="input-field" placeholder="Contoh: 50000" min="1" oninput="clearError('group-donasi')">
-                    </div>
-                    <div class="error-msg">Jumlah donasi wajib diisi dengan angka positif.</div>
-                </div>
-
-                <!-- 6. QRIS -->
-                <div class="input-group">
-                    <label>Scan QRIS untuk Pembayaran</label>
-                    <div class="qris-box">
-                        <img src="qris.jpg" alt="QRIS Code" onerror="this.src='https://via.placeholder.com/200x200?text=QRIS+Code+Disini'">
-                        <p>Silakan scan kode QR di atas menggunakan aplikasi bank/e-wallet Anda.</p>
-                    </div>
-                </div>
-
-                <!-- 7. Upload Bukti -->
-                <div class="input-group" id="group-bukti">
-                    <label>Upload Bukti Pembayaran <span class="required">*</span></label>
-                    <div class="file-upload-wrapper" onclick="document.getElementById('buktiBayar').click()">
-                        <label class="file-label">
-                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-                            Pilih Gambar Bukti Bayar
-                        </label>
-                        <input type="file" id="buktiBayar" accept="image/*" onchange="previewFile(this); clearError('group-bukti')">
-                        <span class="file-name" id="fileName">Belum ada file yang dipilih</span>
-                    </div>
-                    <div class="error-msg">Bukti pembayaran wajib diunggah.</div>
-                </div>
-
-                <!-- Tombol Submit -->
-                <button type="submit" class="btn-submit">
-                    Kirim Doa & Donasi
-                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                </button>
-            </form>
-        </div>
-
-        <!-- FOOTER / CONTACT PERSON -->
-        <div class="form-footer">
-            <div class="footer-title">Hubungi Contact Person (CP)</div>
-            
-            <div class="contact-list">
-                <!-- CP 1: Bayu -->
-                <a href="https://wa.me/6287895247297" target="_blank" class="contact-btn">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                    Bayu
-                </a>
-
-                <!-- CP 2: Artib -->
-                <a href="https://wa.me/6281360698509" target="_blank" class="contact-btn">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                    Artib
-                </a>
+                </form>
             </div>
 
-            <div class="copyright">
-                &copy; 2026 <strong>Al-Khidmah Batam</strong>. All Rights Reserved.
+            <!-- SECTION PROFIL ACARA (TEASER CARD) -->
+            <div class="profile-cta-section">
+                <div class="profile-teaser" onclick="openProfile()" role="button" tabindex="0" onkeypress="if(event.key==='Enter') openProfile()">
+                    <img src="./galeri3.jpg" alt="Masjid" class="teaser-img">
+                    <div class="teaser-content">
+                        <div class="teaser-title">Haul Akbar Batam Ke-17 & Hari Jadi Ke-197</div>
+                        <div class="teaser-sub">20 Desember 2026 · Masjid Agung Engku Putri</div>
+                    </div>
+                    <div class="teaser-arrow">
+                        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER CP -->
+            <div class="form-footer">
+                <div class="footer-title">Hubungi Contact Person (CP)</div>
+                <div class="contact-list">
+                    <a href="https://wa.me/6287895247297" target="_blank" rel="noopener" class="contact-btn">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+                        </svg>
+                        Bayu
+                    </a>
+                    <a href="https://wa.me/6281360698509" target="_blank" rel="noopener" class="contact-btn">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+                        </svg>
+                        Artib
+                    </a>
+                </div>
+                <div class="copyright">
+                    © 2026 <strong>Al-Khidmah Batam</strong>. All Rights Reserved.
+                </div>
+            </div>
+        </div>
+
+        <!-- TAMPILAN 2: PENGISIAN FORM DOA BERHASIL -->
+        <section id="viewSuccess" class="view success-view" hidden>
+            <h2>DONASI DAN PENGISIAN FORM DOA BERHASIL</h2>
+            <p class="success-subtitle">Semoga menjadi amal jariyah yang diterima Allah SWT.</p>
+            <p class="success-thanks">Terima kasih.</p>
+            <div class="success-actions">
+                <button type="button" class="btn-page-primary" onclick="startNewSubmission()">Isi Form Doa Lagi</button>
+                <button type="button" class="btn-page-secondary" onclick="showView('closing')">Selesai</button>
+            </div>
+        </section>
+
+        <!-- TAMPILAN 3: HALAMAN PENUTUP -->
+        <section id="viewClosing" class="view closing-view" hidden>
+            <h2>Terima Kasih</h2>
+            <p class="closing-prayer">
+                Semoga Allah menerima amal ibadah para pendahulu kita dan melimpahkan keberkahan bagi Batam.
+            </p>
+
+            <div class="closing-info-card">
+                <h3>Haul Akbar Batam Ke-17 &amp; Hari Jadi Batam Ke-197</h3>
+                <ul class="closing-info-list">
+                    <li>Minggu, 20 Desember 2026</li>
+                    <li>Pukul 07.00 WIB</li>
+                    <li>Masjid Agung Engku Putri, Batam Center</li>
+                </ul>
+            </div>
+
+            <div class="closing-cp">
+                <div class="footer-title">Hubungi Contact Person (CP)</div>
+                <div class="contact-list">
+                    <a href="https://wa.me/6287895247297" target="_blank" rel="noopener" class="contact-btn">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+                        </svg>
+                        Bayu
+                    </a>
+                    <a href="https://wa.me/6281360698509" target="_blank" rel="noopener" class="contact-btn">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+                        </svg>
+                        Artib
+                    </a>
+                </div>
+            </div>
+
+            <div class="closing-actions">
+                <button type="button" class="btn-page-primary" onclick="closePage()">Tutup Halaman</button>
+                <p id="closeFallback" class="close-fallback" hidden>Terima kasih. Anda dapat menutup tab ini secara manual.</p>
+            </div>
+
+            <div class="closing-profile-wrap">
+                <button type="button" class="btn-outline" onclick="openProfile()">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Lihat Profil Acara
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- MODAL PROFIL ACARA -->
+    <div class="profile-modal" id="profileModal" aria-hidden="true">
+        <div class="profile-overlay" data-close-profile></div>
+
+        <div class="profile-panel" role="dialog" aria-modal="true" aria-labelledby="pfTitle">
+            <button class="profile-close" type="button" aria-label="Tutup profil acara" data-close-profile>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div class="profile-scroll" id="pfScroll">
+
+                <header class="pf-hero">
+                    <span class="pf-chip">20 Desember 2026 · Batam Center</span>
+                    <h2 class="pf-hero-title" id="pfTitle">
+                        Haul Akbar Batam Ke-17<br>&amp; Hari Jadi Batam Ke-197
+                    </h2>
+                    <p class="pf-hero-theme">
+                        “Bersatu dalam Dzikir, Berkarya untuk Batam Maju”
+                    </p>
+
+                    <div class="pf-cd-label">Menuju hari penuh makna</div>
+                    <div class="pf-countdown">
+                        <div class="pf-cd"><span id="cdHari">00</span><small>Hari</small></div>
+                        <div class="pf-cd"><span id="cdJam">00</span><small>Jam</small></div>
+                        <div class="pf-cd"><span id="cdMenit">00</span><small>Menit</small></div>
+                        <div class="pf-cd"><span id="cdDetik">00</span><small>Detik</small></div>
+                    </div>
+                </header>
+
+                <section class="pf-section">
+                    <div class="pf-kicker">Tentang Acara</div>
+                    <h3 class="pf-title">Merawat ingatan, menguatkan masa depan.</h3>
+                    <div class="pf-grid">
+                        <div class="pf-card">
+                            <h4>Haul Akbar</h4>
+                            <p>Ruang doa dan penghormatan atas jasa para tokoh serta ulama.</p>
+                        </div>
+                        <div class="pf-card">
+                            <h4>Hari Jadi Batam</h4>
+                            <p>Peringatan perjalanan Batam sebagai kota dan rumah bersama.</p>
+                        </div>
+                        <div class="pf-card">
+                            <h4>Mengapa Digabung</h4>
+                            <p>Agar sejarah, spiritualitas, dan ikhtiar pembangunan berjalan searah.</p>
+                        </div>
+                        <div class="pf-card">
+                            <h4>Tema Tahun Ini</h4>
+                            <p>Bersatu dalam dzikir, berkarya untuk Batam yang lebih maju.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="pf-section">
+                    <div class="pf-kicker">Pendahuluan</div>
+                    <h3 class="pf-title">Latar Belakang dan Fondasi Peringatan</h3>
+                    <div class="pf-prose">
+                        <p>Pembangunan Kota Batam selama ini menunjukkan perkembangan yang sangat pesat di berbagai sektor. Pertumbuhan ekonomi, pembangunan infrastruktur, peningkatan investasi, serta kemajuan pelayanan publik menjadi bukti nyata keberhasilan pembangunan.</p>
+                        <p>Pembangunan tidak hanya bertumpu pada aspek fisik dan ekonomi semata. Nilai-nilai spiritual, moral, dan budaya merupakan pondasi penting dalam mewujudkan masyarakat yang harmonis, religius, dan berkarakter.</p>
+                        <p>Dalam tradisi Islam, doa bersama, dzikir, dan haul para ulama merupakan salah satu bentuk ikhtiar spiritual yang mengandung nilai persatuan, rasa syukur, dan penghormatan kepada para pendahulu yang telah berkontribusi bagi umat.</p>
+                        <p>Atas dasar tersebut, kami mengusulkan agar Haul Akbar dan Doa Bersama menjadi salah satu agenda keagamaan resmi dalam rangkaian Hari Ulang Tahun Kota Batam sehingga setiap peringatan hari jadi kota juga menjadi momentum memohon keberkahan bagi masyarakat dan daerah.</p>
+                    </div>
+                </section>
+
+                <section class="pf-section">
+                    <div class="pf-kicker">Dampak Positif</div>
+                    <h3 class="pf-title">Manfaat Penggabungan Haul Akbar dengan HUT Batam</h3>
+                    <div class="pf-grid">
+                        <div class="pf-card">
+                            <h4>Momentum Bersama yang Bermakna</h4>
+                            <p>Jamaah dan masyarakat umum berkumpul dalam satu momentum, sehingga perayaan HUT Kota Batam ke-197 bersifat seremonial sekaligus bernuansa religius dengan melibatkan seluruh lapisan masyarakat.</p>
+                        </div>
+                        <div class="pf-card">
+                            <h4>Efisiensi Operasional</h4>
+                            <p>Panggung utama, pengamanan, lalu lintas, dan promosi dapat disinergikan sehingga penggunaan sumber daya lebih optimal dan terkoordinasi dengan baik.</p>
+                        </div>
+                        <div class="pf-card">
+                            <h4>Daya Tarik Regional</h4>
+                            <p>Haul Akbar dihadiri jamaah dari Kepulauan Riau, Singapura, dan Malaysia, sehingga dapat mendukung sektor pariwisata religi dan ekonomi lokal Batam.</p>
+                        </div>
+                        <div class="pf-card">
+                            <h4>Branding Kota Batam</h4>
+                            <p>Mengangkat citra Batam sebagai kota industri sekaligus kota yang memiliki kehidupan sosial dan keagamaan yang kuat.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="pf-section">
+                    <div class="pf-kicker">Susunan Acara</div>
+                    <h3 class="pf-title">Rangkaian yang menyatukan Batam</h3>
+                    <ul class="pf-agenda">
+                        <li>
+                            <div class="pf-time">07.00</div>
+                            <div>
+                                <div class="t">Registrasi &amp; Sarapan Jamaah</div>
+                                <div class="d">Penerimaan peserta, pembagian konsumsi, dan penataan barisan.</div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="pf-time">08.00</div>
+                            <div>
+                                <div class="t">Pembukaan &amp; Tilawah Al-Qur'an</div>
+                                <div class="d">Pembacaan ayat suci dan sambutan panitia penyelenggara.</div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="pf-time">09.00</div>
+                            <div>
+                                <div class="t">Tausiyah &amp; Dzikir Bersama</div>
+                                <div class="d">Mauidzah hasanah serta dzikir berjamaah bersama para habib dan ulama.</div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="pf-time">11.00</div>
+                            <div>
+                                <div class="t">Doa Bersama untuk Batam</div>
+                                <div class="d">Memanjatkan doa untuk para pendahulu, masyarakat, dan kemajuan Kota Batam.</div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="pf-time">12.00</div>
+                            <div>
+                                <div class="t">Penutup &amp; Ramah Tamah</div>
+                                <div class="d">Doa penutup, salam-salaman, dan penutupan rangkaian acara.</div>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- GALERI -->
+                <section class="pf-section">
+                    <div class="pf-kicker">Galeri</div>
+                    <h3 class="pf-title">Fragmen kebersamaan.</h3>
+                    <div class="pf-gallery">
+                        <figure class="pf-shot">
+                            <img src="./galeri1.jpg" alt="Kebersamaan Jamaah" loading="lazy">
+                            <figcaption>Foto · Kebersamaan Jamaah</figcaption>
+                        </figure>
+                        <figure class="pf-shot">
+                            <img src="./galeri2.jpg" alt="Suasana Acara Haul Akbar" loading="lazy">
+                            <figcaption>Suasana Acara</figcaption>
+                        </figure>
+                        <figure class="pf-shot">
+                            <img src="./galeri3.jpg" alt="Masjid dari Udara" loading="lazy">
+                            <figcaption>Haul Akbar</figcaption>
+                        </figure>
+                        <figure class="pf-shot">
+                            <img src="./galeri4.jpg" alt="Ruang Komunitas" loading="lazy">
+                            <figcaption>360° · Ruang Komunitas</figcaption>
+                        </figure>
+                        <figure class="pf-shot">
+                            <img src="./galeri5.jpg" alt="Haul Akbar" loading="lazy">
+                            <figcaption>Haul Akbar</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <section class="pf-section">
+                    <div class="pf-kicker">Lokasi Utama</div>
+                    <h3 class="pf-title">Waktu dan Tempat</h3>
+                    <div class="pf-location">
+                        <div>
+                            <div class="loc-kicker">Masjid Agung Engku Putri</div>
+                            <h4>Batam Center, Kota Batam</h4>
+                            <div class="loc-meta">
+                                <span>Minggu, 20 Desember 2026</span>
+                                <span>07.00 WIB</span>
+                            </div>
+                        </div>
+                        <a class="pf-btn-light"
+                           href="https://www.google.com/maps/search/?api=1&query=Masjid+Agung+Engku+Putri+Batam"
+                           target="_blank" rel="noopener">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            Arah / Petunjuk Lokasi
+                        </a>
+                    </div>
+                </section>
+
+                <section class="pf-section">
+                    <div class="pf-kicker">Kontak &amp; Posko</div>
+                    <h3 class="pf-title">Butuh bantuan?</h3>
+                    <div class="pf-contact-grid">
+                        <a class="pf-contact" href="https://wa.me/6287895247297" target="_blank" rel="noopener">
+                            <span class="wa-ico">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+                            </span>
+                            <span>
+                                <span class="nm">Bayu</span>
+                                <span class="ph">+62 878-9524-7297</span>
+                            </span>
+                        </a>
+                        <a class="pf-contact" href="https://wa.me/6281360698509" target="_blank" rel="noopener">
+                            <span class="wa-ico">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+                            </span>
+                            <span>
+                                <span class="nm">Artib</span>
+                                <span class="ph">+62 813-6069-8509</span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="pf-emergency">
+                        <strong>Emergency &amp; Media Center</strong><br>
+                        Hubungi Posko Emergency: <strong>+62 878-9524-7297</strong>. Tim siap membantu peserta 24 jam selama acara berlangsung.
+                    </div>
+                </section>
+
+                <footer class="pf-footer">
+                    <h5>Haul Akbar Batam</h5>
+                    <p>Bersama menjaga sejarah, memanjatkan doa, dan menggerakkan Batam maju.</p>
+                    <div class="cr">© 2026 Al-Khidmah Batam · All Rights Reserved.</div>
+                </footer>
+
             </div>
         </div>
     </div>
 
-    <!-- SCRIPT FORM & KIRIM DATA -->
     <script>
-        /* =========================================
-           ⚠️ PENTING — GANTI URL DI BAWAH INI
-           dengan URL Web App Google Apps Script Anda
-           ========================================= */
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxvqIdvPDfzr5D5hu9es0y6z9KNcQO05htBxvkxnjoiCGpe_DYwa9ot5ItrsH7so90-/exec";
         const MAX_FILE_MB = 10;
 
-        /* =========================================
-           B. JAVASCRIPT FORM LOGIC & VALIDATION
-           ========================================= */
-        
-        // 1. Tambah Arwah
+        function showView(name) {
+            const views = {
+                form: document.getElementById('viewForm'),
+                success: document.getElementById('viewSuccess'),
+                closing: document.getElementById('viewClosing')
+            };
+            Object.keys(views).forEach(key => {
+                if (views[key]) views[key].hidden = true;
+            });
+            if (views[name]) views[name].hidden = false;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function addArwah() {
             const list = document.getElementById('arwahList');
             const div = document.createElement('div');
@@ -619,30 +1463,28 @@
             list.appendChild(div);
         }
 
-        // 2. Placeholder Donasi
         function updatePlaceholder() {
             const currency = document.getElementById('mataUang').value;
             const inputDonasi = document.getElementById('jumlahDonasi');
-            if(currency === 'IDR') inputDonasi.placeholder = 'Contoh: 50000';
-            else if(currency === 'MYR') inputDonasi.placeholder = 'Contoh: 50';
-            else if(currency === 'SGD') inputDonasi.placeholder = 'Contoh: 20';
+            if (currency === 'IDR') inputDonasi.placeholder = 'Contoh: 50000';
+            else if (currency === 'MYR') inputDonasi.placeholder = 'Contoh: 50';
+            else if (currency === 'SGD') inputDonasi.placeholder = 'Contoh: 20';
         }
 
-        // 3. Preview File
         function previewFile(input) {
             const fileNameSpan = document.getElementById('fileName');
             if (input.files && input.files[0]) {
                 const file = input.files[0];
                 const maxSize = MAX_FILE_MB * 1024 * 1024;
                 if (file.size > maxSize) {
-                    alert(`❌ Ukuran file terlalu besar (${(file.size/1024/1024).toFixed(1)} MB).\nMaksimal ${MAX_FILE_MB} MB.`);
+                    alert('Ukuran file terlalu besar (' + (file.size / 1024 / 1024).toFixed(1) + ' MB). Maksimal ' + MAX_FILE_MB + ' MB.');
                     input.value = '';
                     fileNameSpan.textContent = "Belum ada file yang dipilih";
                     fileNameSpan.style.color = "var(--text-muted)";
                     fileNameSpan.style.fontWeight = "500";
                     return;
                 }
-                fileNameSpan.textContent = "✅ " + file.name;
+                fileNameSpan.textContent = file.name;
                 fileNameSpan.style.color = "var(--primary)";
                 fileNameSpan.style.fontWeight = "700";
             } else {
@@ -652,23 +1494,17 @@
             }
         }
 
-        // 4. Clear Error
         function clearError(groupId) {
             document.getElementById(groupId).classList.remove('has-error');
         }
 
-        // 5. Format WhatsApp Otomatis (onblur)
         function formatWhatsApp(input) {
             let val = input.value.replace(/[^0-9]/g, '');
-            if (val.startsWith('0')) {
-                val = '62' + val.substring(1);
-            } else if (val.startsWith('8')) {
-                val = '62' + val;
-            }
+            if (val.startsWith('0')) val = '62' + val.substring(1);
+            else if (val.startsWith('8')) val = '62' + val;
             input.value = val;
         }
 
-        // 6. Kompres Gambar di Browser
         async function compressImage(file, maxWidth = 1600, quality = 0.75) {
             if (file.size < 500 * 1024) return file;
             return new Promise((resolve, reject) => {
@@ -698,7 +1534,6 @@
             });
         }
 
-        // 7. Blob ke Base64
         function fileToBase64(blob) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -708,26 +1543,39 @@
             });
         }
 
-        // 8. Validasi & Kirim Data (async)
+        function resetFormToEmpty() {
+            const form = document.getElementById('doaForm');
+            form.reset();
+            resetArwahList();
+            document.querySelectorAll('.has-error').forEach(el => el.classList.remove('has-error'));
+            const fileNameEl = document.getElementById('fileName');
+            fileNameEl.textContent = "Belum ada file yang dipilih";
+            fileNameEl.style.color = "var(--text-muted)";
+            fileNameEl.style.fontWeight = "500";
+            updatePlaceholder();
+        }
+
+        function startNewSubmission() {
+            resetFormToEmpty();
+            showView('form');
+        }
+
         async function validateForm(event) {
             event.preventDefault();
             let isValid = true;
 
-            // A. Pengirim
             const pengirim = document.getElementById('namaPengirim').value.trim();
             if (pengirim === '') {
                 document.getElementById('group-pengirim').classList.add('has-error');
                 isValid = false;
             }
 
-            // B. Alamat
             const alamat = document.getElementById('alamatAsal').value.trim();
             if (alamat === '') {
                 document.getElementById('group-alamat').classList.add('has-error');
                 isValid = false;
             }
 
-            // C. WhatsApp
             const waInput = document.getElementById('nomorWhatsapp');
             const waValue = waInput.value.trim();
             const isNumeric = /^[0-9]+$/.test(waValue);
@@ -737,7 +1585,6 @@
                 isValid = false;
             }
 
-            // D. Arwah
             let arwahStructured = [];
             let arwahValid = false;
             document.querySelectorAll('.arwah-item').forEach(item => {
@@ -753,14 +1600,12 @@
                 isValid = false;
             }
 
-            // E. Donasi
             const donasi = document.getElementById('jumlahDonasi').value;
             if (donasi === '' || donasi <= 0) {
                 document.getElementById('group-donasi').classList.add('has-error');
                 isValid = false;
             }
 
-            // F. Bukti
             const buktiFile = document.getElementById('buktiBayar').files[0];
             if (!buktiFile) {
                 document.getElementById('group-bukti').classList.add('has-error');
@@ -769,13 +1614,10 @@
 
             if (!isValid) {
                 const firstError = document.querySelector('.has-error');
-                if (firstError) {
-                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
+                if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return false;
             }
 
-            // === KIRIM ===
             formatWhatsApp(waInput);
 
             const submitBtn = document.querySelector('.btn-submit');
@@ -784,7 +1626,6 @@
             submitBtn.innerHTML = 'Memproses gambar...';
 
             try {
-                // Kompres + Convert ke Base64
                 const compressedBlob = await compressImage(buktiFile);
                 const buktiBase64 = await fileToBase64(compressedBlob);
                 const buktiType = compressedBlob.type || 'image/jpeg';
@@ -813,19 +1654,10 @@
                     body: JSON.stringify(formData)
                 });
 
-                alert('✅ Terima kasih! Doa dan donasi Anda telah berhasil dikirim.\n\nSemoga menjadi amal jariyah yang diterima Allah SWT. 🤲');
-                
-                // Reset UI
-                document.getElementById('doaForm').reset();
-                resetArwahList();
-                const fileNameEl = document.getElementById('fileName');
-                fileNameEl.textContent = "Belum ada file yang dipilih";
-                fileNameEl.style.color = "var(--text-muted)";
-                fileNameEl.style.fontWeight = "500";
-
+                showView('success');
             } catch (error) {
                 console.error('Error:', error);
-                alert('❌ Maaf, terjadi kesalahan saat mengirim data. Silakan coba lagi beberapa saat.');
+                alert('Maaf, terjadi kesalahan saat mengirim data. Silakan coba lagi beberapa saat.');
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalBtnHTML;
@@ -834,7 +1666,6 @@
             return false;
         }
 
-        // Helper: Reset arwah list
         function resetArwahList() {
             const list = document.getElementById('arwahList');
             list.innerHTML = `
@@ -850,6 +1681,68 @@
                 </div>
             `;
         }
+
+        function closePage() {
+            window.close();
+            setTimeout(() => {
+                const fallback = document.getElementById('closeFallback');
+                if (fallback) fallback.hidden = false;
+            }, 350);
+        }
+
+        const profileModal = document.getElementById('profileModal');
+        const pfScroll = document.getElementById('pfScroll');
+        let lastFocusedElement = null;
+
+        function openProfile() {
+            lastFocusedElement = document.activeElement;
+            profileModal.classList.add('open');
+            profileModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            pfScroll.scrollTop = 0;
+            setTimeout(() => {
+                const btn = profileModal.querySelector('.profile-close');
+                if (btn) btn.focus();
+            }, 120);
+        }
+
+        function closeProfile() {
+            profileModal.classList.remove('open');
+            profileModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            if (lastFocusedElement) lastFocusedElement.focus();
+        }
+
+        profileModal.querySelectorAll('[data-close-profile]').forEach(el => {
+            el.addEventListener('click', closeProfile);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && profileModal.classList.contains('open')) {
+                closeProfile();
+            }
+        });
+
+        const TARGET_DATE = new Date('2026-12-20T07:00:00+07:00').getTime();
+
+        function updateCountdown() {
+            let diff = TARGET_DATE - Date.now();
+            if (diff < 0) diff = 0;
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff % 86400000) / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+            const pad = (n) => String(n).padStart(2, '0');
+            const el = (id) => document.getElementById(id);
+            if (el('cdHari')) el('cdHari').textContent = pad(d);
+            if (el('cdJam')) el('cdJam').textContent = pad(h);
+            if (el('cdMenit')) el('cdMenit').textContent = pad(m);
+            if (el('cdDetik')) el('cdDetik').textContent = pad(s);
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
     </script>
+
 </body>
 </html>
