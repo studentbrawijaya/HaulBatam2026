@@ -286,7 +286,6 @@
     }
     .has-error .error-msg { display: flex; }
 
-    /* TOMBOL SUBMIT UTAMA */
     .btn-submit {
         background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
         color: white;
@@ -313,9 +312,7 @@
     .btn-submit:active:not(:disabled) { transform: translateY(0); }
     .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
 
-    /* =========================================
-       SECTION PROFIL ACARA (UX TEASER CARD)
-       ========================================= */
+    /* SECTION PROFIL ACARA (TEASER CARD) */
     .profile-cta-section {
         padding: 24px 40px;
         background: #F8FAFC;
@@ -511,15 +508,8 @@
         margin-top: 7px;
     }
     .closing-cp { margin-bottom: 24px; }
-    .closing-actions { max-width: 340px; margin: 0 auto 22px; }
-    .close-fallback {
-        margin-top: 10px;
-        font-size: 12px;
-        color: var(--text-muted);
-        font-weight: 500;
-        line-height: 1.6;
-    }
-
+    .closing-actions { max-width: 340px; margin: 0 auto 22px; display: flex; flex-direction: column; gap: 12px; }
+    
     .btn-page-primary {
         background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
         color: #ffffff;
@@ -532,11 +522,25 @@
         width: 100%;
         transition: all 0.3s ease;
         box-shadow: 0 8px 20px -6px rgba(15, 118, 110, 0.4);
+        text-decoration: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
     .btn-page-primary:hover {
         transform: translateY(-2px);
         box-shadow: 0 12px 25px -6px rgba(15, 118, 110, 0.5);
     }
+    
+    .btn-wa-confirm {
+        background: #25D366;
+        color: #ffffff;
+        box-shadow: 0 8px 20px -6px rgba(37, 211, 102, 0.4);
+    }
+    .btn-wa-confirm:hover {
+        box-shadow: 0 12px 25px -6px rgba(37, 211, 102, 0.5);
+    }
+
     .btn-page-secondary {
         background: #ffffff;
         color: var(--primary);
@@ -550,8 +554,7 @@
         transition: all 0.3s ease;
     }
     .btn-page-secondary:hover { background: var(--primary-bg); border-color: var(--primary-light); }
-    
-    /* Tombol Profil di halaman penutup (Outlined style) */
+
     .closing-profile-wrap { max-width: 340px; margin: 0 auto; }
     .btn-outline {
         background: transparent;
@@ -1099,7 +1102,7 @@
                         <div class="error-msg">Bukti pembayaran wajib diunggah.</div>
                     </div>
 
-                    <button type="submit" class="btn-submit">
+                    <button type="submit" class="btn-submit" id="btnSubmit">
                         KIRIM FORM DOA
                         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </button>
@@ -1191,8 +1194,12 @@
             </div>
 
             <div class="closing-actions">
-                <button type="button" class="btn-page-primary" onclick="closePage()">Tutup Halaman</button>
-                <p id="closeFallback" class="close-fallback" hidden>Terima kasih. Anda dapat menutup tab ini secara manual.</p>
+                <!-- TOMBOL KONFIRMASI WA -->
+                <a id="btnWaConfirm" href="#" target="_blank" class="btn-page-primary btn-wa-confirm">
+                    KONFIRMASI PENGIRIMAN
+                </a>
+                <!-- TOMBOL KEMBALI KE HALAMAN AWAL -->
+                <button type="button" class="btn-page-secondary" onclick="goToHome()">Kembali ke Halaman Awal</button>
             </div>
 
             <div class="closing-profile-wrap">
@@ -1337,7 +1344,6 @@
                     </ul>
                 </section>
 
-                <!-- GALERI -->
                 <section class="pf-section">
                     <div class="pf-kicker">Galeri</div>
                     <h3 class="pf-title">Fragmen kebersamaan.</h3>
@@ -1432,6 +1438,10 @@
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxvqIdvPDfzr5D5hu9es0y6z9KNcQO05htBxvkxnjoiCGpe_DYwa9ot5ItrsH7so90-/exec";
         const MAX_FILE_MB = 10;
 
+        // Variabel untuk menyimpan data sementara guna konfirmasi WA
+        let lastSenderName = "";
+        let lastArwahCount = 0;
+
         function showView(name) {
             const views = {
                 form: document.getElementById('viewForm'),
@@ -1443,6 +1453,12 @@
             });
             if (views[name]) views[name].hidden = false;
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Fungsi Kembali ke Halaman Awal (Menggantikan Tutup Halaman)
+        function goToHome() {
+            startNewSubmission();
+            showView('form');
         }
 
         function addArwah() {
@@ -1560,6 +1576,25 @@
             showView('form');
         }
 
+        // LOGIKA PROGRESS BAR
+        let progressInterval;
+        function startProgress(btn) {
+            let progress = 0;
+            btn.innerHTML = 'Memproses gambar... 0%';
+            progressInterval = setInterval(() => {
+                if (progress < 95) {
+                    progress += Math.floor(Math.random() * 5) + 1; // Naik 1-5%
+                    if (progress > 95) progress = 95;
+                    btn.innerHTML = `MENGIRIM... ${progress}%`;
+                }
+            }, 300);
+        }
+
+        function stopProgress(btn) {
+            clearInterval(progressInterval);
+            btn.innerHTML = 'MENGIRIM... 100%';
+        }
+
         async function validateForm(event) {
             event.preventDefault();
             let isValid = true;
@@ -1620,18 +1655,21 @@
 
             formatWhatsApp(waInput);
 
-            const submitBtn = document.querySelector('.btn-submit');
+            // Simpan data untuk WA
+            lastSenderName = pengirim;
+            lastArwahCount = arwahStructured.length;
+
+            const submitBtn = document.getElementById('btnSubmit');
             const originalBtnHTML = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.innerHTML = 'Memproses gambar...';
 
             try {
+                startProgress(submitBtn); // Mulai animasi persentase
+
                 const compressedBlob = await compressImage(buktiFile);
                 const buktiBase64 = await fileToBase64(compressedBlob);
                 const buktiType = compressedBlob.type || 'image/jpeg';
                 let buktiName = buktiFile.name.replace(/\.[^.]+$/, '.jpg');
-
-                submitBtn.innerHTML = 'Mengirim...';
 
                 const formData = {
                     namaPengirim: pengirim,
@@ -1654,11 +1692,21 @@
                     body: JSON.stringify(formData)
                 });
 
-                showView('success');
+                stopProgress(submitBtn); // Selesai 100%
+                
+                // Siapkan Link WA Konfirmasi sebelum pindah view
+                const waMessage = `Assalamualaikum, saya ${lastSenderName} telah mengirimkan form doa arwah dan donasi (${lastArwahCount} arwah) untuk Haul Akbar Batam 2026. Mohon konfirmasi penerimaannya. Terima kasih.`;
+                document.getElementById('btnWaConfirm').href = `https://wa.me/6287895247297?text=${encodeURIComponent(waMessage)}`;
+
+                setTimeout(() => {
+                    showView('success');
+                }, 500);
+
             } catch (error) {
                 console.error('Error:', error);
                 alert('Maaf, terjadi kesalahan saat mengirim data. Silakan coba lagi beberapa saat.');
             } finally {
+                clearInterval(progressInterval);
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalBtnHTML;
             }
@@ -1680,14 +1728,6 @@
                     </div>
                 </div>
             `;
-        }
-
-        function closePage() {
-            window.close();
-            setTimeout(() => {
-                const fallback = document.getElementById('closeFallback');
-                if (fallback) fallback.hidden = false;
-            }, 350);
         }
 
         const profileModal = document.getElementById('profileModal');
